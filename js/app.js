@@ -392,6 +392,7 @@
     var it = run.items[run.i], code = run.code;
     run.state = { answered: false, built: [], typed: '', shown: !it.prompt.hideText };
     var pct = Math.round(100 * run.i / run.items.length);
+    app.className = '';
     var html = '<div class="run"><div class="top"><button class="x" data-act="quit" aria-label="Stop">✕</button>' +
       '<div class="bar"><i style="width:' + pct + '%"></i></div></div><div class="label">' + esc(it.label || '') + '</div><div class="card">';
     var p = it.prompt;
@@ -529,6 +530,7 @@
     }
     var first = run.total, right = Math.min(run.right, first);
     var unlocked = ls.justUnlocked; ls.justUnlocked = null; save();
+    app.className = '';
     app.innerHTML = '<div class="done">' + (run.kind === 'daily' ? picHtml('img/screens/done-today.jpg', 'donepic') : '') + '<div class="flame">' + (run.kind === 'daily' ? '🔥' : '✓') + '</div>' +
       '<h2>' + (run.kind === 'daily' ? 'Done for today' : 'Round done') + '</h2>' +
       '<p class="big">' + right + ' / ' + first + '</p>' +
@@ -545,12 +547,22 @@
   }
 
   // ---------------- Home ----------------
-  var TILE_PIC = { numbers: 'img/screens/numbers.jpg', listening: 'img/screens/listening.jpg', words: 'img/words/book.jpg' };
+  // Simple line icons, one per skill, drawn in the accent colour inside a round badge.
+  var ICONS = {
+    numbers: '<path d="M9 4 7 20M17 4l-2 16M4 9h16M3 15h16"/>',
+    words: '<path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/>',
+    script: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+    listening: '<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>',
+    sentences: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>',
+    chevron: '<path d="m9 18 6-6-6-6"/>'
+  };
+  function icon(name) { return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + ICONS[name] + '</svg>'; }
+  var voiceOpen = false; // keeps the Voice & text panel open across re-renders
   function renderHome(note) {
     var code = S.lang, L = LANGS[code], ls = LS(code), d = deck(code), t = today();
     var doneToday = ls.done === t;
     var langChips = Object.keys(LANGS).map(function (c) {
-      return '<button class="chip' + (c === code ? ' on' : '') + (isFull(c) ? '' : ' lite') + '" data-act="lang" data-arg="' + c + '">' +
+      return '<button class="chip' + (c === code ? ' on' : '') + (isFull(c) ? '' : ' lite') + '" data-act="lang" data-arg="' + c + '"' + (c === code ? ' aria-current="true"' : '') + '>' +
         esc(LANGS[c].native) + '<small>' + esc(LANGS[c].name) + (isFull(c) ? '' : ' · numbers') + '</small></button>';
     }).join('');
     var due = dueWords(code).length, fresh = Math.min(newLeftToday(code), newWords(code).length);
@@ -561,15 +573,31 @@
       ['listening', 'Listening', 'Hear it, pick it'],
       d.sentences.length ? ['sentences', 'Sentences', d.sentences.length + ' to build'] : null
     ].filter(Boolean));
+    var estimate = !isFull(code) ? 'numbers' : fresh ? fresh + ' new word' + (fresh === 1 ? '' : 's') : due ? due + ' to review' : esc(L.name);
+    var streak = streakNow();
     var voiceNote = synth && voices.length && !hasVoice(code) ? '<p class="warn">This device has no ' + esc(L.name) + ' voice, so text is shown instead of sound. You can add one in your phone\'s speech settings.</p>' : '';
-    app.innerHTML = '<div class="home"><header><h1>Lingua</h1><div class="streak" title="Streak">🔥 ' + streakNow() + '</div></header>' +
-      '<div class="chips">' + langChips + '</div>' + '<div class="banner"><img src="img/banners/' + code + '.jpg" alt=""></div>' + voiceNote + (note ? '<p class="warn">' + esc(note) + '</p>' : '') +
-      '<button class="today' + (doneToday ? ' done' : '') + '" data-act="today"><span>' + (doneToday ? 'Done today ✓' : 'Today\'s session') + '</span>' +
-      '<small>' + (doneToday ? 'Tap for another round' : 'About 5 minutes · ' + esc(L.name)) + '</small></button>' +
-      '<div class="grid">' + tiles.map(function (x) { return '<button class="tilebox" data-act="go" data-arg="' + x[0] + '">' + picHtml(TILE_PIC[x[0]], 'tpic') + '<b>' + esc(x[1]) + '</b><small>' + esc(x[2]) + '</small></button>'; }).join('') + '</div>' +
-      '<div class="settings"><label><input type="checkbox" data-act="roman"' + (S.settings.roman ? ' checked' : '') + '> Show romanization</label>' +
-      '<label><input type="checkbox" data-act="slow"' + (S.settings.slow ? ' checked' : '') + '> Slower voice</label>' +
-      '<button class="link" data-act="test">Test the voice</button></div></div>';
+    app.className = 'wide';
+    app.innerHTML = '<div class="home">' +
+      '<header class="homehead"><h1>Lingua</h1><div class="headtools">' +
+        (streak > 0 ? '<div class="streak" title="Streak" aria-label="' + streak + '-day streak">🔥 ' + streak + '</div>' : '') +
+        '<details class="vt"' + (voiceOpen ? ' open' : '') + '><summary>Voice &amp; text</summary><div class="vtpanel">' +
+          '<label><input type="checkbox" data-act="roman"' + (S.settings.roman ? ' checked' : '') + '> Show romanization</label>' +
+          '<label><input type="checkbox" data-act="slow"' + (S.settings.slow ? ' checked' : '') + '> Slower voice</label>' +
+          '<button class="link" data-act="test">Test the voice</button></div></details>' +
+      '</div></header>' +
+      '<nav class="chips" aria-label="Language">' + langChips + '</nav>' +
+      '<div class="homegrid"><section class="maincol">' +
+        '<div class="banner"><img src="img/banners/' + code + '.jpg" alt=""></div>' + voiceNote + (note ? '<p class="warn">' + esc(note) + '</p>' : '') +
+        '<button class="today' + (doneToday ? ' done' : '') + '" data-act="today"><span>' + (doneToday ? 'Done today ✓' : 'Today\'s ' + esc(L.name)) + '</span>' +
+        '<small>' + (doneToday ? 'Tap for another round' : 'About 5 minutes · ' + estimate) + '</small></button>' +
+      '</section><section class="skillcol" aria-labelledby="skillhead"><h2 id="skillhead">Practise a skill</h2><div class="skills">' +
+        tiles.map(function (x) {
+          return '<button class="skill" data-act="go" data-arg="' + x[0] + '"><span class="badge">' + icon(x[0]) + '</span>' +
+            '<span class="sk"><b>' + esc(x[1]) + '</b><small>' + esc(x[2]) + '</small></span><span class="chev">' + icon('chevron') + '</span></button>';
+        }).join('') +
+      '</div></section></div></div>';
+    var vt = app.querySelector('details.vt');
+    vt.addEventListener('toggle', function () { voiceOpen = vt.open; });
     actions = {
       lang: function (c) { S.lang = c; save(); renderHome(); loadPacks(c).then(function () { if (!run && S.lang === c) renderHome(); }); },
       today: function () { startRun(code, buildSession(code), doneToday ? 'extra' : 'daily', 'Today'); },
@@ -585,9 +613,19 @@
       test: function () { speak(!d.vocab.length ? N.speechOf(code, [L.num(1), L.ops['+'], L.num(2)]) : (d.vocab[0].k || d.vocab[0].t), code); }
     };
   }
+  // Close the Voice & text panel on Escape or a tap outside it.
+  document.addEventListener('keydown', function (e) {
+    var vt = app.querySelector('details.vt[open]');
+    if (e.key === 'Escape' && vt) { vt.open = false; vt.querySelector('summary').focus(); }
+  });
+  document.addEventListener('click', function (e) {
+    var vt = app.querySelector('details.vt[open]');
+    if (vt && !vt.contains(e.target)) vt.open = false;
+  });
 
   function renderStages() {
     var code = S.lang, ls = LS(code);
+    app.className = '';
     app.innerHTML = '<div class="home"><header><button class="x" data-act="back">←</button><h1>Numbers</h1><span></span></header>' +
       picHtml('img/screens/numbers.jpg', 'stagepic') + '<p class="muted">Singles, then pairs and trios, then whole sums said aloud. Get 12 of the last 15 right to unlock the next step.</p>' +
       '<div class="stages">' + N.STAGES.map(function (st, i) {
