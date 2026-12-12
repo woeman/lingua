@@ -59,6 +59,20 @@
     return DECKS[code];
   }
 
+  // Pictures (Gemini art): img/words/<key>.jpg, matched on the English meaning.
+  var PIC_WORDS = 'water tea coffee rice bread eat drink go come see big small hot morning night today tomorrow yesterday now person friend mother father house school book money cat dog teacher hello thank-you sorry yes no how-much'.split(' ');
+  var PIC_ALIAS = { 'mum': 'mother', 'mom': 'mother', 'mama': 'mother', 'dad': 'father', 'papa': 'father', 'home': 'house', 'look': 'see', 'thanks': 'thank-you', 'hi': 'hello', 'excuse me': 'sorry', 'not': 'no', 'evening': 'night', 'cash': 'money', 'large': 'big', 'little': 'small' };
+  function picFor(w) {
+    var parts = String(w.e || '').toLowerCase().split('/');
+    for (var i = 0; i < parts.length; i++) {
+      var k = parts[i].replace(/[!?.,()]/g, '').replace(/^to /, '').replace(/^(a|an|the) /, '').trim();
+      k = PIC_ALIAS[k] || k.replace(/ /g, '-');
+      if (PIC_WORDS.indexOf(k) >= 0) return 'img/words/' + k + '.jpg';
+    }
+    return '';
+  }
+  function picHtml(src, cls) { return src ? '<img class="' + cls + '" src="' + src + '" alt="" loading="lazy">' : ''; }
+
   // Extra packs written later (for example by Grok) live in content/<lang>/vocab-01.md, sentences-01.md ...
   function tableRows(md) {
     var rows = [], first = true;
@@ -245,17 +259,18 @@
   function vocabItem(code, w) {
     var d = deck(code), c = LS(code).cards[w.id];
     var audio = w.k || w.t;
-    var solution = { big: w.t, sub: wordReading(code, w).concat([w.e]), audio: audio };
+    var pic = picFor(w);
+    var solution = { big: w.t, sub: wordReading(code, w).concat([w.e]), audio: audio, pic: pic };
     var base = { label: !c ? 'New word' : 'Words', solution: solution, onResult: function (ok) { grade(code, w, ok); } };
     if (!c || c.b < 2) {
       var others = shuffle(d.vocab.filter(function (x) { return x.e !== w.e; })).slice(0, 3);
       base.type = 'mc';
-      base.prompt = { big: w.t, sub: wordReading(code, w), audio: audio, autoplay: true };
+      base.prompt = { big: w.t, sub: wordReading(code, w), audio: audio, autoplay: true, pic: !c ? pic : '' };
       base.choices = shuffle([w].concat(others)).map(function (x) { return { label: x.e, correct: x === w }; });
       return base;
     }
     base.type = 'reveal';
-    base.prompt = { big: w.e, sub: ['Say it in ' + LANGS[code].name] };
+    base.prompt = { big: w.e, sub: ['Say it in ' + LANGS[code].name], pic: pic };
     base.micExpect = { text: w.k || w.t, alt: w.t };
     return base;
   }
@@ -279,7 +294,7 @@
       return { type: 'mc', label: 'Listening',
         prompt: { big: w.t, sub: wordReading(code, w), audio: w.k || w.t, autoplay: true, hideText: hasVoice(code) },
         choices: shuffle([w].concat(others)).map(function (x) { return { label: x.e, correct: x === w }; }),
-        solution: { big: w.t, sub: wordReading(code, w).concat([w.e]), audio: w.k || w.t } };
+        solution: { big: w.t, sub: wordReading(code, w).concat([w.e]), audio: w.k || w.t, pic: picFor(w) } };
     });
   }
 
@@ -365,7 +380,7 @@
     var html = '<div class="run"><div class="top"><button class="x" data-act="quit" aria-label="Stop">✕</button>' +
       '<div class="bar"><i style="width:' + pct + '%"></i></div></div><div class="label">' + esc(it.label || '') + '</div><div class="card">';
     var p = it.prompt;
-    html += '<div class="prompt">' + (p.audio ? audioBtn() : '') +
+    html += '<div class="prompt">' + (p.audio ? audioBtn() : '') + picHtml(p.pic, 'pic') +
       '<div class="big' + (p.big2 ? ' huge' : '') + (run.state.shown ? '' : ' blur') + '" id="pbig">' + esc(p.big) + '</div>' +
       '<div id="psub" class="' + (run.state.shown ? '' : 'hide') + '">' + subHtml(p.sub) + '</div>' +
       (run.state.shown ? '' : '<button class="link" data-act="showtext">Show text</button>') + '</div>';
@@ -479,7 +494,7 @@
     var showSol = it.type !== 'reveal';
     fb.className = 'fb show ' + (ok ? 'ok' : 'no');
     fb.innerHTML = '<div class="verdict">' + (ok ? pick(['Right', 'Yes', 'Nice', 'Good']) : 'Not quite') + '</div>' +
-      (showSol ? '<div class="sol">' + esc(it.solution.big) + '</div>' + subHtml(it.solution.sub) : '') +
+      (showSol ? picHtml(it.solution.pic, 'solpic') + '<div class="sol">' + esc(it.solution.big) + '</div>' + subHtml(it.solution.sub) : '') +
       '<button class="primary" data-act="next">Continue</button>';
     var code = run.code;
     if (showSol) setTimeout(function () { if (run && run.items[run.i] === it) speak(it.solution.audio, code); }, it.type === 'mc' && it.choiceAudio ? 700 : 50);
@@ -499,7 +514,7 @@
     }
     var first = run.total, right = Math.min(run.right, first);
     var unlocked = ls.justUnlocked; ls.justUnlocked = null; save();
-    app.innerHTML = '<div class="done"><div class="flame">' + (run.kind === 'daily' ? '🔥' : '✓') + '</div>' +
+    app.innerHTML = '<div class="done">' + (run.kind === 'daily' ? picHtml('img/screens/done-today.jpg', 'donepic') : '') + '<div class="flame">' + (run.kind === 'daily' ? '🔥' : '✓') + '</div>' +
       '<h2>' + (run.kind === 'daily' ? 'Done for today' : 'Round done') + '</h2>' +
       '<p class="big">' + right + ' / ' + first + '</p>' +
       (run.kind === 'daily' ? '<p>' + streakNow() + '-day streak</p>' : '') +
@@ -515,6 +530,7 @@
   }
 
   // ---------------- Home ----------------
+  var TILE_PIC = { numbers: 'img/screens/numbers.jpg', listening: 'img/screens/listening.jpg', words: 'img/words/book.jpg' };
   function renderHome(note) {
     var code = S.lang, L = LANGS[code], ls = LS(code), d = deck(code), t = today();
     var doneToday = ls.done === t;
@@ -532,10 +548,10 @@
     ].filter(Boolean));
     var voiceNote = synth && voices.length && !hasVoice(code) ? '<p class="warn">This device has no ' + esc(L.name) + ' voice, so text is shown instead of sound. You can add one in your phone\'s speech settings.</p>' : '';
     app.innerHTML = '<div class="home"><header><h1>Lingua</h1><div class="streak" title="Streak">🔥 ' + streakNow() + '</div></header>' +
-      '<div class="chips">' + langChips + '</div>' + voiceNote + (note ? '<p class="warn">' + esc(note) + '</p>' : '') +
+      '<div class="chips">' + langChips + '</div>' + '<div class="banner"><img src="img/banners/' + code + '.jpg" alt=""></div>' + voiceNote + (note ? '<p class="warn">' + esc(note) + '</p>' : '') +
       '<button class="today' + (doneToday ? ' done' : '') + '" data-act="today"><span>' + (doneToday ? 'Done today ✓' : 'Today\'s session') + '</span>' +
       '<small>' + (doneToday ? 'Tap for another round' : 'About 5 minutes · ' + esc(L.name)) + '</small></button>' +
-      '<div class="grid">' + tiles.map(function (x) { return '<button class="tilebox" data-act="go" data-arg="' + x[0] + '"><b>' + esc(x[1]) + '</b><small>' + esc(x[2]) + '</small></button>'; }).join('') + '</div>' +
+      '<div class="grid">' + tiles.map(function (x) { return '<button class="tilebox" data-act="go" data-arg="' + x[0] + '">' + picHtml(TILE_PIC[x[0]], 'tpic') + '<b>' + esc(x[1]) + '</b><small>' + esc(x[2]) + '</small></button>'; }).join('') + '</div>' +
       '<div class="settings"><label><input type="checkbox" data-act="roman"' + (S.settings.roman ? ' checked' : '') + '> Show romanization</label>' +
       '<label><input type="checkbox" data-act="slow"' + (S.settings.slow ? ' checked' : '') + '> Slower voice</label>' +
       '<button class="link" data-act="test">Test the voice</button></div></div>';
@@ -558,7 +574,7 @@
   function renderStages() {
     var code = S.lang, ls = LS(code);
     app.innerHTML = '<div class="home"><header><button class="x" data-act="back">←</button><h1>Numbers</h1><span></span></header>' +
-      '<p class="muted">Singles, then pairs and trios, then whole sums said aloud. Get 12 of the last 15 right to unlock the next step.</p>' +
+      picHtml('img/screens/numbers.jpg', 'stagepic') + '<p class="muted">Singles, then pairs and trios, then whole sums said aloud. Get 12 of the last 15 right to unlock the next step.</p>' +
       '<div class="stages">' + N.STAGES.map(function (st, i) {
         var h = ls.hist[i] || [], score = h.reduce(function (a, b) { return a + b; }, 0), locked = i > ls.stage;
         return '<button class="stage' + (locked ? ' locked' : '') + (i === ls.stage ? ' cur' : '') + '" data-act="stage" data-arg="' + i + '"' + (locked ? ' disabled' : '') + '>' +
