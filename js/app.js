@@ -280,7 +280,7 @@
     if (!c || c.b < 2) {
       var others = shuffle(d.vocab.filter(function (x) { return x.e !== w.e; })).slice(0, 3);
       base.type = 'mc';
-      base.prompt = { big: w.t, sub: wordReading(code, w), audio: audio, autoplay: true, pic: !c ? pic : '' };
+      base.prompt = { big: w.t, sub: wordReading(code, w), audio: audio, autoplay: true }; // no picture here: it would give away the English answer (it shows after answering)
       base.choices = shuffle([w].concat(others)).map(function (x) { return { label: x.e, correct: x === w }; });
       return base;
     }
