@@ -280,7 +280,7 @@
     if (!c || c.b < 2) {
       var others = shuffle(d.vocab.filter(function (x) { return x.e !== w.e; })).slice(0, 3);
       base.type = 'mc';
-      base.prompt = { big: w.t, sub: wordReading(code, w), audio: audio, autoplay: true, pic: !c ? pic : '' };
+      base.prompt = { big: w.t, sub: wordReading(code, w), audio: audio, autoplay: true }; // no picture here: it would give away the English answer (it shows after answering)
       base.choices = shuffle([w].concat(others)).map(function (x) { return { label: x.e, correct: x === w }; });
       return base;
     }
@@ -531,7 +531,7 @@
     var first = run.total, right = Math.min(run.right, first);
     var unlocked = ls.justUnlocked; ls.justUnlocked = null; save();
     app.className = '';
-    app.innerHTML = '<div class="done">' + (run.kind === 'daily' ? picHtml('img/screens/done-today.jpg', 'donepic') : '') + '<div class="flame">' + (run.kind === 'daily' ? '🔥' : '✓') + '</div>' +
+    app.innerHTML = '<div class="done">' + (run.kind === 'daily' ? picHtml('img/screens/done-today.jpg', 'donepic') : run.title === 'Listening' ? picHtml('img/screens/listening.jpg', 'donepic') : '') + '<div class="flame">' + (run.kind === 'daily' ? '🔥' : '✓') + '</div>' +
       '<h2>' + (run.kind === 'daily' ? 'Done for today' : 'Round done') + '</h2>' +
       '<p class="big">' + right + ' / ' + first + '</p>' +
       (run.kind === 'daily' ? '<p>' + streakNow() + '-day streak</p>' : '') +
