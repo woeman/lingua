@@ -531,7 +531,7 @@
     var first = run.total, right = Math.min(run.right, first);
     var unlocked = ls.justUnlocked; ls.justUnlocked = null; save();
     app.className = '';
-    app.innerHTML = '<div class="done">' + (run.kind === 'daily' ? picHtml('img/screens/done-today.jpg', 'donepic') : '') + '<div class="flame">' + (run.kind === 'daily' ? '🔥' : '✓') + '</div>' +
+    app.innerHTML = '<div class="done">' + (run.kind === 'daily' ? picHtml('img/screens/done-today.jpg', 'donepic') : run.title === 'Listening' ? picHtml('img/screens/listening.jpg', 'donepic') : '') + '<div class="flame">' + (run.kind === 'daily' ? '🔥' : '✓') + '</div>' +
       '<h2>' + (run.kind === 'daily' ? 'Done for today' : 'Round done') + '</h2>' +
       '<p class="big">' + right + ' / ' + first + '</p>' +
       (run.kind === 'daily' ? '<p>' + streakNow() + '-day streak</p>' : '') +
