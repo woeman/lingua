@@ -73,7 +73,7 @@
     return rows;
   }
   function loadPacks(code) {
-    if (!/^https?:/.test(location.protocol) || LANGS[code].numbersOnly) return Promise.resolve();
+    if (!/^https?:/.test(location.protocol)) return Promise.resolve();
     var d = deck(code);
     if (d.loading) return d.loading;
     function probe(kind, i) {
@@ -321,10 +321,13 @@
     });
   }
 
+  // A numbers-only language becomes a full one once word packs exist for it.
+  function isFull(code) { return !LANGS[code].numbersOnly || deck(code).vocab.length >= 8; }
+
   function buildSession(code) {
     var L = LANGS[code], ls = LS(code), items = [];
     function num() { var si = ls.stage > 0 && Math.random() < 0.3 ? ls.stage - 1 : ls.stage; return numberItem(code, si); }
-    if (L.numbersOnly) { for (var i = 0; i < 12; i++) items.push(num()); return items; }
+    if (!isFull(code)) { for (var i = 0; i < 12; i++) items.push(num()); return items; }
     var v = vocabItems(code, 8), sc = scriptItems(code, 3), li = listenItems(code, 3), se = sentenceItems(code, 2);
     var plan = 'nnnvvvvslnnvvvvelsnels';
     for (var j = 0; j < plan.length; j++) {
@@ -478,7 +481,8 @@
     fb.innerHTML = '<div class="verdict">' + (ok ? pick(['Right', 'Yes', 'Nice', 'Good']) : 'Not quite') + '</div>' +
       (showSol ? '<div class="sol">' + esc(it.solution.big) + '</div>' + subHtml(it.solution.sub) : '') +
       '<button class="primary" data-act="next">Continue</button>';
-    if (showSol) setTimeout(function () { speak(it.solution.audio, run.code); }, it.type === 'mc' && it.choiceAudio ? 700 : 50);
+    var code = run.code;
+    if (showSol) setTimeout(function () { if (run && run.items[run.i] === it) speak(it.solution.audio, code); }, it.type === 'mc' && it.choiceAudio ? 700 : 50);
     var b = app.querySelector('[data-act=showtext]'); if (b) actions.showtext();
   }
   function next() {
@@ -515,17 +519,17 @@
     var code = S.lang, L = LANGS[code], ls = LS(code), d = deck(code), t = today();
     var doneToday = ls.done === t;
     var langChips = Object.keys(LANGS).map(function (c) {
-      return '<button class="chip' + (c === code ? ' on' : '') + (LANGS[c].numbersOnly ? ' lite' : '') + '" data-act="lang" data-arg="' + c + '">' +
-        esc(LANGS[c].native) + '<small>' + esc(LANGS[c].name) + (LANGS[c].numbersOnly ? ' · numbers' : '') + '</small></button>';
+      return '<button class="chip' + (c === code ? ' on' : '') + (isFull(c) ? '' : ' lite') + '" data-act="lang" data-arg="' + c + '">' +
+        esc(LANGS[c].native) + '<small>' + esc(LANGS[c].name) + (isFull(c) ? '' : ' · numbers') + '</small></button>';
     }).join('');
     var due = dueWords(code).length, fresh = Math.min(newLeftToday(code), newWords(code).length);
     var tiles = [['numbers', 'Numbers', N.STAGES[ls.stage].name]];
-    if (!L.numbersOnly) tiles = tiles.concat([
+    if (isFull(code)) tiles = tiles.concat([
       ['words', 'Words', due ? due + ' to review' : (fresh ? fresh + ' new today' : 'All caught up')],
-      ['script', d.scriptName, d.script.length + ' to know'],
+      d.script.length ? ['script', d.scriptName, d.script.length + ' to know'] : null,
       ['listening', 'Listening', 'Hear it, pick it'],
-      ['sentences', 'Sentences', d.sentences.length + ' to build']
-    ]);
+      d.sentences.length ? ['sentences', 'Sentences', d.sentences.length + ' to build'] : null
+    ].filter(Boolean));
     var voiceNote = synth && voices.length && !hasVoice(code) ? '<p class="warn">This device has no ' + esc(L.name) + ' voice, so text is shown instead of sound. You can add one in your phone\'s speech settings.</p>' : '';
     app.innerHTML = '<div class="home"><header><h1>Lingua</h1><div class="streak" title="Streak">🔥 ' + streakNow() + '</div></header>' +
       '<div class="chips">' + langChips + '</div>' + voiceNote + (note ? '<p class="warn">' + esc(note) + '</p>' : '') +
@@ -547,7 +551,7 @@
       },
       roman: function (a, el) { S.settings.roman = el.checked; save(); },
       slow: function (a, el) { S.settings.slow = el.checked; save(); },
-      test: function () { speak(L.numbersOnly ? N.speechOf(code, [L.num(1), L.ops['+'], L.num(2)]) : (d.vocab[0].k || d.vocab[0].t), code); }
+      test: function () { speak(!d.vocab.length ? N.speechOf(code, [L.num(1), L.ops['+'], L.num(2)]) : (d.vocab[0].k || d.vocab[0].t), code); }
     };
   }
 

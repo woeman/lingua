@@ -26,7 +26,7 @@ Extra word and sentence sets are Markdown files in `content/<lang>/`, numbered f
 - `content/zh/vocab-01.md`, `content/zh/vocab-02.md`, …
 - `content/zh/sentences-01.md`, …
 
-The app loads them in order until a number is missing, so don't skip a number. Language folders: `zh`, `ja`, `tr`. Format: see `content/README.md`.
+The app loads them in order until a number is missing, so don't skip a number. Language folders: `zh`, `ja`, `tr`, `id`, `ko`, `vi`. Indonesian, Korean and Vietnamese turn from numbers-only into full languages once they have a word pack. Format: see `content/README.md`.
 
 ## Files
 
