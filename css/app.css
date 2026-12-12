@@ -79,3 +79,4 @@ h1{font:600 28px/1 Georgia,serif;margin:0;letter-spacing:.5px}
 .donepic{display:block;width:180px;height:180px;margin:0 auto 6px;border-radius:24px;object-fit:cover}
 .done{padding-top:6vh}
 .stagepic{display:block;width:96px;height:96px;margin:0 auto 8px;border-radius:16px;object-fit:cover}
+.prompt .scene{display:block;width:100%;max-height:170px;margin:0 0 10px;border-radius:14px;object-fit:cover}

@@ -71,6 +71,21 @@
     }
     return '';
   }
+  var SCENES = {
+    'i drink tea': 'i-drink-tea', 'im drinking tea': 'i-drink-tea', 'how are you': 'how-are-you',
+    'i am a teacher': 'i-am-a-teacher', 'im a teacher': 'i-am-a-teacher', 'i want to eat rice': 'i-want-to-eat-rice',
+    'he doesnt drink coffee': 'he-doesnt-drink-coffee', 'i dont drink coffee': 'he-doesnt-drink-coffee',
+    'how much is this': 'how-much-is-this', 'i go to school tomorrow': 'school-tomorrow', 'ill go to school tomorrow': 'school-tomorrow',
+    'im going to school tomorrow': 'school-tomorrow', 'where is the toilet': 'where-is-the-toilet', 'i have a cat': 'i-have-a-cat',
+    'its hot today': 'hot-today', 'its very hot today': 'hot-today', 'whats your name': 'whats-your-name',
+    'my friend is very nice': 'my-friend-is-nice', 'my friend is nice': 'my-friend-is-nice', 'i like cats': 'i-like-cats', 'i love cats': 'i-like-cats',
+    'i watch a film with a friend': 'film-with-a-friend', 'there is a dog': 'there-is-a-dog', 'i have a dog': 'there-is-a-dog',
+    'i want to eat bread': 'i-want-to-eat-bread'
+  };
+  function sceneFor(e) {
+    var k = String(e || '').toLowerCase().replace(/[’']/g, '').replace(/[^a-z ]/g, '').replace(/\s+/g, ' ').trim();
+    return SCENES[k] ? 'img/scenes/' + SCENES[k] + '.jpg' : '';
+  }
   function picHtml(src, cls) { return src ? '<img class="' + cls + '" src="' + src + '" alt="" loading="lazy">' : ''; }
 
   // Extra packs written later (for example by Grok) live in content/<lang>/vocab-01.md, sentences-01.md ...
@@ -307,9 +322,9 @@
       spare = uniqBy(spare, function (t) { return t.t; }).slice(0, 2);
       var text = joinToks(code, s.toks);
       return { type: 'tiles', label: 'Sentence',
-        prompt: { big: s.e, sub: ['Build it in ' + LANGS[code].name] },
+        prompt: { big: s.e, sub: ['Build it in ' + LANGS[code].name], scene: sceneFor(s.e) },
         target: own, tiles: shuffle(s.toks.concat(spare)),
-        solution: { big: text, sub: S.settings.roman ? [s.toks.map(function (t) { return t.r; }).join(' ')].filter(function (x) { return x.trim(); }) : [], audio: code === 'ja' || code === 'zh' ? own.join('') : text } };
+        solution: { pic: sceneFor(s.e), big: text, sub: S.settings.roman ? [s.toks.map(function (t) { return t.r; }).join(' ')].filter(function (x) { return x.trim(); }) : [], audio: code === 'ja' || code === 'zh' ? own.join('') : text } };
     });
   }
 
@@ -380,7 +395,7 @@
     var html = '<div class="run"><div class="top"><button class="x" data-act="quit" aria-label="Stop">✕</button>' +
       '<div class="bar"><i style="width:' + pct + '%"></i></div></div><div class="label">' + esc(it.label || '') + '</div><div class="card">';
     var p = it.prompt;
-    html += '<div class="prompt">' + (p.audio ? audioBtn() : '') + picHtml(p.pic, 'pic') +
+    html += '<div class="prompt">' + (p.audio ? audioBtn() : '') + picHtml(p.pic, 'pic') + picHtml(p.scene, 'scene') +
       '<div class="big' + (p.big2 ? ' huge' : '') + (run.state.shown ? '' : ' blur') + '" id="pbig">' + esc(p.big) + '</div>' +
       '<div id="psub" class="' + (run.state.shown ? '' : 'hide') + '">' + subHtml(p.sub) + '</div>' +
       (run.state.shown ? '' : '<button class="link" data-act="showtext">Show text</button>') + '</div>';
