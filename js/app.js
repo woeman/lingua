@@ -298,7 +298,7 @@
     var audio = w.k || w.t;
     var pic = picFor(w);
     var solution = { big: w.t, sub: wordReading(code, w).concat([w.e]), audio: audio, pic: pic };
-    var base = { label: !c ? 'New word' : 'Words', solution: solution, onResult: function (ok) { grade(code, w, ok); } };
+    var base = { label: !c ? 'New word' : 'Words', word: w.t, solution: solution, onResult: function (ok) { grade(code, w, ok); } };
     if (!c || c.b < 2) {
       var others = shuffle(d.vocab.filter(function (x) { return x.e !== w.e; })).slice(0, 3);
       base.type = 'mc';
@@ -328,7 +328,7 @@
     if (pool.length < 6) pool = d.vocab.slice(0, 15);
     return shuffle(pool).slice(0, n).map(function (w) {
       var others = shuffle(d.vocab.filter(function (x) { return x.e !== w.e; })).slice(0, 3);
-      return { type: 'mc', label: 'Listening',
+      return { type: 'mc', label: 'Listening', word: w.t,
         prompt: { big: w.t, sub: wordReading(code, w), audio: w.k || w.t, autoplay: true, hideText: hasVoice(code) },
         choices: shuffle([w].concat(others)).map(function (x) { return { label: x.e, correct: x === w }; }),
         solution: { big: w.t, sub: wordReading(code, w).concat([w.e]), audio: w.k || w.t, pic: picFor(w) } };
@@ -526,6 +526,12 @@
     run.state.answered = true;
     var it = run.items[run.i];
     if (ok) run.right++;
+    if (it.word) {
+      run.said = run.said || [];
+      run.missed = run.missed || [];
+      if (run.said.indexOf(it.word) < 0) run.said.push(it.word);
+      if (!ok && run.missed.indexOf(it.word) < 0) run.missed.push(it.word);
+    }
     if (it.onResult) it.onResult(ok);
     if (!ok && !it.retry) { var copy = Object.assign({}, it, { retry: true, onResult: null, label: (it.label || '') + ' · again' }); run.items.push(copy); }
     var fb = document.getElementById('fb');
@@ -552,6 +558,8 @@
     }
     var first = run.total, right = Math.min(run.right, first);
     var unlocked = ls.justUnlocked; ls.justUnlocked = null; save();
+    var missed = run.missed || [], said = run.said || [];
+    var sessionWords = liveSafe(missed.concat(said.filter(function (w) { return missed.indexOf(w) < 0; })));
     app.className = '';
     app.innerHTML = '<div class="done">' + (run.kind === 'daily' ? picHtml('img/screens/done-today.jpg', 'donepic') : run.title === 'Listening' ? picHtml('img/screens/listening.jpg', 'donepic') : '') + '<div class="flame">' + (run.kind === 'daily' ? '🔥' : '✓') + '</div>' +
       '<h2>' + (run.kind === 'daily' ? 'Done for today' : 'Round done') + '</h2>' +
@@ -559,12 +567,14 @@
       (run.kind === 'daily' ? '<p>' + streakNow() + '-day streak</p>' : '') +
       (unlocked ? '<p class="unlock">Unlocked: ' + esc(unlocked) + '</p>' : '') +
       '<button class="primary" data-act="home">Home</button>' +
-      '<button class="ghost" data-act="more">One more round</button></div>';
+      '<button class="ghost" data-act="more">One more round</button>' +
+      '<button class="speak" data-act="say" type="button">Now say them out loud</button></div>';
     var kind = run.kind, title = run.title;
     run = null;
     actions = {
       home: function () { renderHome(); },
-      more: function () { kind === 'daily' ? startRun(code, buildSession(code), 'extra', 'Today') : renderHome(); }
+      more: function () { kind === 'daily' ? startRun(code, buildSession(code), 'extra', 'Today') : renderHome(); },
+      say: function (a, el) { el.setAttribute('data-url', liveUrl(code, sessionWords)); }
     };
   }
 
@@ -663,7 +673,7 @@
     };
   }
 
-  window.LinguaDebug = { get actions() { return actions; }, get run() { return run; }, LS: LS, liveUrl: liveUrl, livePracticeWords: livePracticeWords };
+  window.LinguaDebug = { get actions() { return actions; }, get run() { return run; }, LS: LS, liveUrl: liveUrl, livePracticeWords: livePracticeWords, liveSafe: liveSafe };
   renderHome();
   loadPacks(S.lang).then(function () { if (!run) renderHome(); });
 })();

@@ -65,6 +65,7 @@ h1{font:600 28px/1 Georgia,serif;margin:0;letter-spacing:.5px}
 .done{text-align:center;padding-top:12vh}.done .flame{font-size:64px}.done h2{margin:8px 0;font:600 28px Georgia,serif}
 .done .big{font-size:44px;margin:6px 0}.unlock{color:var(--accent);font-weight:700}
 .done .primary{margin-top:24px}
+.done .speak{margin-top:8px}
 /* Pictures (Gemini art) */
 .banner{margin:0 0 14px;border-radius:18px;overflow:hidden;aspect-ratio:7/3;background:var(--line)}
 .banner img{display:block;width:100%;height:100%;object-fit:cover}
