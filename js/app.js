@@ -2,7 +2,20 @@
   'use strict';
   var N = window.NUMBERS, CORE = window.CORE, LANGS = N.LANGS;
   var KEY = 'lingua-v1';
+  var SPEAK_KEY = 'lingua-speak';
   var app = document.getElementById('app');
+  function speakOn() {
+    try { return localStorage.getItem(SPEAK_KEY) === 'on'; } catch (e) { return false; }
+  }
+  function applySpeakHash() {
+    var href = String(location.href || ''), hash = location.hash || '';
+    try {
+      if (hash === '#speak=on' || /#speak=on$/.test(href)) localStorage.setItem(SPEAK_KEY, 'on');
+      else if (hash === '#speak=off' || /#speak=off$/.test(href)) localStorage.removeItem(SPEAK_KEY);
+    } catch (e) {}
+  }
+  applySpeakHash();
+  window.addEventListener('hashchange', function () { applySpeakHash(); if (!run) renderHome(); });
 
   // ---------------- State ----------------
   var S;
@@ -568,7 +581,7 @@
       (unlocked ? '<p class="unlock">Unlocked: ' + esc(unlocked) + '</p>' : '') +
       '<button class="primary" data-act="home">Home</button>' +
       '<button class="ghost" data-act="more">One more round</button>' +
-      '<a class="speak" data-act="say" href="' + esc(liveUrl(code, sessionWords)) + '" target="_blank" rel="noopener">Now say them out loud</a></div>';
+      (speakOn() ? '<a class="speak" data-act="say" href="' + esc(liveUrl(code, sessionWords)) + '" target="_blank" rel="noopener">Now say them out loud</a>' : '') + '</div>';
     var kind = run.kind, title = run.title;
     run = null;
     actions = {
@@ -622,7 +635,7 @@
         '<div class="banner"><img src="img/banners/' + code + '.jpg" alt=""></div>' + voiceNote + (note ? '<p class="warn">' + esc(note) + '</p>' : '') +
         '<button class="today' + (doneToday ? ' done' : '') + '" data-act="today"><span>' + (doneToday ? 'Done today ✓' : 'Today\'s ' + esc(L.name)) + '</span>' +
         '<small>' + (doneToday ? 'Tap for another round' : 'About 5 minutes · ' + estimate) + '</small></button>' +
-        '<a class="speak" data-act="speak" href="' + esc(liveUrl(code, livePracticeWords(code))) + '" target="_blank" rel="noopener"><span>Speak</span><small>Talk with a live tutor</small></a>' +
+        (speakOn() ? '<a class="speak" data-act="speak" href="' + esc(liveUrl(code, livePracticeWords(code))) + '" target="_blank" rel="noopener"><span>Speak</span><small>Talk with a live tutor</small></a>' : '') +
       '</section><section class="skillcol" aria-labelledby="skillhead"><h2 id="skillhead">Practise a skill</h2><div class="skills">' +
         tiles.map(function (x) {
           return '<button class="skill" data-act="go" data-arg="' + x[0] + '"><span class="badge">' + icon(x[0]) + '</span>' +
