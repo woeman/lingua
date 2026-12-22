@@ -59,6 +59,6 @@
 | cukup | | | enough |
 | lagi | | | again |
 | dan | | | and |
-| mana | | | where |
+| mana | | | which |
 | bubur | | | porridge |
 | sekali | | | very |
