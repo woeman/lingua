@@ -19,6 +19,12 @@ Full languages: Mandarin, Japanese, Turkish. Numbers only (for now): Indonesian,
 
 Sound uses the phone's own text-to-speech voices. Progress is saved on the device (localStorage).
 
+## Speak (Lingua Live)
+
+A **Speak** button on the home screen, and **Now say them out loud** after a session, open [Lingua Live](https://lingua-live-1.ai.studio) in a new tab. They stay hidden until this device opens Lingua once with `#speak=on` at the end of the address, for example `index.html#speak=on`. That flag is stored in localStorage as `lingua-speak`, separate from progress (`lingua-v1`). Open Lingua with `#speak=off` at the end of the address to hide the buttons again.
+
+Lingua Live reads the language and practice words from the address, for example `https://lingua-live-1.ai.studio/#lang=tr&words=su,ekmek`. `lang` is `zh`, `ja`, `tr`, `id`, `ko`, or `vi`. `words` is up to 8 words in the language being learned, each URL-encoded and separated by commas. Home uses words due for review first, then words already met. The results button uses the words from that session, missed ones first. Words that contain a comma are skipped. If there are no words yet, the `words` part is left off. Opening Lingua Live does not change progress or the streak.
+
 ## Adding content
 
 Extra word and sentence sets are Markdown files in `content/<lang>/`, numbered from 01:

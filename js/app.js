@@ -2,7 +2,20 @@
   'use strict';
   var N = window.NUMBERS, CORE = window.CORE, LANGS = N.LANGS;
   var KEY = 'lingua-v1';
+  var SPEAK_KEY = 'lingua-speak';
   var app = document.getElementById('app');
+  function speakOn() {
+    try { return localStorage.getItem(SPEAK_KEY) === 'on'; } catch (e) { return false; }
+  }
+  function applySpeakHash() {
+    var href = String(location.href || ''), hash = location.hash || '';
+    try {
+      if (hash === '#speak=on' || /#speak=on$/.test(href)) localStorage.setItem(SPEAK_KEY, 'on');
+      else if (hash === '#speak=off' || /#speak=off$/.test(href)) localStorage.removeItem(SPEAK_KEY);
+    } catch (e) {}
+  }
+  applySpeakHash();
+  window.addEventListener('hashchange', function () { applySpeakHash(); if (!run) renderHome(); });
 
   // ---------------- State ----------------
   var S;
@@ -265,6 +278,28 @@
     return deck(code).vocab.filter(function (w) { var c = ls.cards[w.id]; return c && c.d <= t; })
       .sort(function (a, b) { return ls.cards[a.id].d < ls.cards[b.id].d ? -1 : 1; });
   }
+  var LIVE = 'https://lingua-live-1.ai.studio/';
+  function liveSafe(words) {
+    var out = [], seen = {};
+    (words || []).forEach(function (w) {
+      var t = String(w || '');
+      if (!t || t.indexOf(',') >= 0 || seen[t] || out.length >= 8) return;
+      seen[t] = 1; out.push(t);
+    });
+    return out;
+  }
+  function livePracticeWords(code) {
+    var ls = LS(code), due = dueWords(code).map(function (w) { return w.t; });
+    var met = deck(code).vocab.filter(function (w) { return ls.cards[w.id]; }).map(function (w) { return w.t; });
+    return liveSafe(due.concat(met));
+  }
+  function liveUrl(code, words) {
+    var lang = LANGS[code] ? code : 'zh';
+    var url = LIVE + '#lang=' + encodeURIComponent(lang);
+    var list = liveSafe(words);
+    if (list.length) url += '&words=' + list.map(encodeURIComponent).join(',');
+    return url;
+  }
   function newWords(code) {
     var ls = LS(code);
     return deck(code).vocab.filter(function (w) { return !ls.cards[w.id]; });
@@ -276,7 +311,7 @@
     var audio = w.k || w.t;
     var pic = picFor(w);
     var solution = { big: w.t, sub: wordReading(code, w).concat([w.e]), audio: audio, pic: pic };
-    var base = { label: !c ? 'New word' : 'Words', solution: solution, onResult: function (ok) { grade(code, w, ok); } };
+    var base = { label: !c ? 'New word' : 'Words', word: w.t, solution: solution, onResult: function (ok) { grade(code, w, ok); } };
     if (!c || c.b < 2) {
       var others = shuffle(d.vocab.filter(function (x) { return x.e !== w.e; })).slice(0, 3);
       base.type = 'mc';
@@ -306,7 +341,7 @@
     if (pool.length < 6) pool = d.vocab.slice(0, 15);
     return shuffle(pool).slice(0, n).map(function (w) {
       var others = shuffle(d.vocab.filter(function (x) { return x.e !== w.e; })).slice(0, 3);
-      return { type: 'mc', label: 'Listening',
+      return { type: 'mc', label: 'Listening', word: w.t,
         prompt: { big: w.t, sub: wordReading(code, w), audio: w.k || w.t, autoplay: true, hideText: hasVoice(code) },
         choices: shuffle([w].concat(others)).map(function (x) { return { label: x.e, correct: x === w }; }),
         solution: { big: w.t, sub: wordReading(code, w).concat([w.e]), audio: w.k || w.t, pic: picFor(w) } };
@@ -504,6 +539,12 @@
     run.state.answered = true;
     var it = run.items[run.i];
     if (ok) run.right++;
+    if (it.word) {
+      run.said = run.said || [];
+      run.missed = run.missed || [];
+      if (run.said.indexOf(it.word) < 0) run.said.push(it.word);
+      if (!ok && run.missed.indexOf(it.word) < 0) run.missed.push(it.word);
+    }
     if (it.onResult) it.onResult(ok);
     if (!ok && !it.retry) { var copy = Object.assign({}, it, { retry: true, onResult: null, label: (it.label || '') + ' · again' }); run.items.push(copy); }
     var fb = document.getElementById('fb');
@@ -530,6 +571,8 @@
     }
     var first = run.total, right = Math.min(run.right, first);
     var unlocked = ls.justUnlocked; ls.justUnlocked = null; save();
+    var missed = run.missed || [], said = run.said || [];
+    var sessionWords = liveSafe(missed.concat(said.filter(function (w) { return missed.indexOf(w) < 0; })));
     app.className = '';
     app.innerHTML = '<div class="done">' + (run.kind === 'daily' ? picHtml('img/screens/done-today.jpg', 'donepic') : run.title === 'Listening' ? picHtml('img/screens/listening.jpg', 'donepic') : '') + '<div class="flame">' + (run.kind === 'daily' ? '🔥' : '✓') + '</div>' +
       '<h2>' + (run.kind === 'daily' ? 'Done for today' : 'Round done') + '</h2>' +
@@ -537,12 +580,14 @@
       (run.kind === 'daily' ? '<p>' + streakNow() + '-day streak</p>' : '') +
       (unlocked ? '<p class="unlock">Unlocked: ' + esc(unlocked) + '</p>' : '') +
       '<button class="primary" data-act="home">Home</button>' +
-      '<button class="ghost" data-act="more">One more round</button></div>';
+      '<button class="ghost" data-act="more">One more round</button>' +
+      (speakOn() ? '<a class="speak" data-act="say" href="' + esc(liveUrl(code, sessionWords)) + '" target="_blank" rel="noopener">Now say them out loud</a>' : '') + '</div>';
     var kind = run.kind, title = run.title;
     run = null;
     actions = {
       home: function () { renderHome(); },
-      more: function () { kind === 'daily' ? startRun(code, buildSession(code), 'extra', 'Today') : renderHome(); }
+      more: function () { kind === 'daily' ? startRun(code, buildSession(code), 'extra', 'Today') : renderHome(); },
+      say: function (a, el) { el.href = liveUrl(code, sessionWords); }
     };
   }
 
@@ -590,6 +635,7 @@
         '<div class="banner"><img src="img/banners/' + code + '.jpg" alt=""></div>' + voiceNote + (note ? '<p class="warn">' + esc(note) + '</p>' : '') +
         '<button class="today' + (doneToday ? ' done' : '') + '" data-act="today"><span>' + (doneToday ? 'Done today ✓' : 'Today\'s ' + esc(L.name)) + '</span>' +
         '<small>' + (doneToday ? 'Tap for another round' : 'About 5 minutes · ' + estimate) + '</small></button>' +
+        (speakOn() ? '<a class="speak" data-act="speak" href="' + esc(liveUrl(code, livePracticeWords(code))) + '" target="_blank" rel="noopener"><span>Speak</span><small>Talk with a live tutor</small></a>' : '') +
       '</section><section class="skillcol" aria-labelledby="skillhead"><h2 id="skillhead">Practise a skill</h2><div class="skills">' +
         tiles.map(function (x) {
           return '<button class="skill" data-act="go" data-arg="' + x[0] + '"><span class="badge">' + icon(x[0]) + '</span>' +
@@ -601,6 +647,7 @@
     actions = {
       lang: function (c) { S.lang = c; save(); renderHome(); loadPacks(c).then(function () { if (!run && S.lang === c) renderHome(); }); },
       today: function () { startRun(code, buildSession(code), doneToday ? 'extra' : 'daily', 'Today'); },
+      speak: function (a, el) { el.href = liveUrl(code, livePracticeWords(code)); },
       go: function (k) {
         if (k === 'numbers') return renderStages();
         if (k === 'words') return startRun(code, vocabItems(code, 10), 'practice', 'Words');
@@ -639,7 +686,7 @@
     };
   }
 
-  window.LinguaDebug = { get actions() { return actions; }, get run() { return run; }, LS: LS };
+  window.LinguaDebug = { get actions() { return actions; }, get run() { return run; }, LS: LS, liveUrl: liveUrl, livePracticeWords: livePracticeWords, liveSafe: liveSafe };
   renderHome();
   loadPacks(S.lang).then(function () { if (!run) renderHome(); });
 })();
