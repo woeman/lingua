@@ -8,7 +8,7 @@
 | Tôi / không / ăn / thịt | | I do not eat meat |
 | Phở / này / rất / ngon | | This pho is very delicious |
 | Bây giờ / tôi / đói | | I am hungry now |
-| Nhà hàng / này / ở đâu | | Where is this restaurant |
+| Nhà hàng / ở đâu | | Where is the restaurant |
 | Làm ơn / cho / tôi / hoá đơn | | Please give me the bill |
 | Tôi / muốn / ăn / cơm | | I want to eat rice |
 | Cà phê / này / nóng | | This coffee is hot |
@@ -24,9 +24,9 @@
 | Dạ / cảm ơn / bạn | | Yes, thank you |
 | Xin chào / và / cảm ơn | | Hello and thank you |
 | Bạn / là / người / Việt Nam | | Are you Vietnamese |
-| Nhà vệ sinh / này / ở đâu | | Where is this restroom |
-| Khách sạn / này / ở đâu | | Where is this hotel |
-| Ga / này / ở đâu | | Where is this station |
+| Nhà vệ sinh / ở đâu | | Where is the restroom |
+| Khách sạn / ở đâu | | Where is the hotel |
+| Ga / ở đâu | | Where is the station |
 | Tôi / đi / sân bay / bây giờ | | I am going to the airport now |
 | Tôi / đi bộ / đến / ga | | I walk to the station |
 | Tôi / chờ / xe buýt | | I wait for the bus |
@@ -35,10 +35,10 @@
 | Ngân hàng / ở / đối diện | | The bank is opposite |
 | Bệnh viện / ở / gần đây | | The hospital is nearby |
 | Chợ / ở / gần / đây | | The market is near here |
-| Bản đồ / này / ở đâu | | Where is this map |
+| Bản đồ / ở đâu | | Where is the map |
 | Vé / này / bao nhiêu / tiền | | How much is this ticket |
 | Tôi / muốn / tắc xi | | I want a taxi |
-| Lối ra / này / ở đâu | | Where is this exit |
+| Lối ra / ở đâu | | Where is the exit |
 | Lối vào / ở / đây | | The entrance is here |
 | Cầu / ở / gần / đây | | The bridge is near here |
 | Đèn giao thông / ở / ngã tư | | The traffic light is at the intersection |
