@@ -265,6 +265,28 @@
     return deck(code).vocab.filter(function (w) { var c = ls.cards[w.id]; return c && c.d <= t; })
       .sort(function (a, b) { return ls.cards[a.id].d < ls.cards[b.id].d ? -1 : 1; });
   }
+  var LIVE = 'https://lingua-live-1.ai.studio/';
+  function liveSafe(words) {
+    var out = [], seen = {};
+    (words || []).forEach(function (w) {
+      var t = String(w || '');
+      if (!t || t.indexOf(',') >= 0 || seen[t] || out.length >= 8) return;
+      seen[t] = 1; out.push(t);
+    });
+    return out;
+  }
+  function livePracticeWords(code) {
+    var ls = LS(code), due = dueWords(code).map(function (w) { return w.t; });
+    var met = deck(code).vocab.filter(function (w) { return ls.cards[w.id]; }).map(function (w) { return w.t; });
+    return liveSafe(due.concat(met));
+  }
+  function liveUrl(code, words) {
+    var lang = LANGS[code] ? code : 'zh';
+    var url = LIVE + '#lang=' + encodeURIComponent(lang);
+    var list = liveSafe(words);
+    if (list.length) url += '&words=' + list.map(encodeURIComponent).join(',');
+    return url;
+  }
   function newWords(code) {
     var ls = LS(code);
     return deck(code).vocab.filter(function (w) { return !ls.cards[w.id]; });
@@ -602,6 +624,7 @@
     actions = {
       lang: function (c) { S.lang = c; save(); renderHome(); loadPacks(c).then(function () { if (!run && S.lang === c) renderHome(); }); },
       today: function () { startRun(code, buildSession(code), doneToday ? 'extra' : 'daily', 'Today'); },
+      speak: function (a, el) { el.setAttribute('data-url', liveUrl(code, livePracticeWords(code))); },
       go: function (k) {
         if (k === 'numbers') return renderStages();
         if (k === 'words') return startRun(code, vocabItems(code, 10), 'practice', 'Words');
@@ -640,7 +663,7 @@
     };
   }
 
-  window.LinguaDebug = { get actions() { return actions; }, get run() { return run; }, LS: LS };
+  window.LinguaDebug = { get actions() { return actions; }, get run() { return run; }, LS: LS, liveUrl: liveUrl, livePracticeWords: livePracticeWords };
   renderHome();
   loadPacks(S.lang).then(function () { if (!run) renderHome(); });
 })();
