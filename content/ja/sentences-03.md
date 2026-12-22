@@ -13,7 +13,7 @@
 | じゅうしょ / は / これ / です | jūsho / wa / kore / desu | This is the address |
 | こうさてん / で / まちます | kōsaten / de / machimasu | I wait at the intersection |
 | しんごう / で / まちます | shingō / de / machimasu | I wait at the traffic signal |
-| はし / の / ちかく / です | hashi / no / chikaku / desu | It is near the bridge |
+| こうえん / の / ちかく / です | kōen / no / chikaku / desu | It is near the park |
 | わたし / は / ここ / で / おります | watashi / wa / koko / de / orimasu | I get off here |
 | えき / で / のりかえます | eki / de / norikaemasu | I transfer at the station |
 | でんしゃ / が / おくれます | densha / ga / okuremasu | The train is late |

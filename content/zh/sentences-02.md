@@ -28,7 +28,7 @@
 | 我们 / 午餐 / 吃 / 面条 | wǒmen / wǔcān / chī / miàntiáo | We eat noodles for lunch |
 | 这个 / 蛋糕 / 很 / 甜 | zhège / dàngāo / hěn / tián | This cake is sweet |
 | 我 / 喜欢 / 海鲜 | wǒ / xǐhuan / hǎixiān | I like seafood |
-| 请 / 现在 / 买单 | qǐng / xiànzài / mǎidān | Please bring the bill now |
+| 请 / 现在 / 买单 | qǐng / xiànzài / mǎidān | Please pay the bill now |
 | 水果 / 很 / 新鲜 | shuǐguǒ / hěn / xīnxiān | The fruit is fresh |
 | 我 / 不 / 喝 / 红酒 | wǒ / bù / hē / hóngjiǔ | I do not drink red wine |
 | 我 / 想 / 吃 / 汉堡 | wǒ / xiǎng / chī / hànbǎo | I want to eat a hamburger |

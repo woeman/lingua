@@ -9,7 +9,7 @@
 | この / カレー / は / からい / です | kono / karē / wa / karai / desu | This curry is spicy |
 | あさごはん / を / たべます | asagohan / o / tabemasu | I eat breakfast |
 | みそしる / は / あたたかい / です | misoshiru / wa / atatakai / desu | The miso soup is warm |
-| はし / を / ください | hashi / o / kudasai | Please give me chopsticks |
+| わりばし / を / ください | waribashi / o / kudasai | Please give me wooden chopsticks |
 | おなか / が / すきました | onaka / ga / sukimashita | I am hungry |
 | のど / が / かわきました | nodo / ga / kawakimashita | I am thirsty |
 | おかいけい / を / おねがいします | okaikei / o / onegaishimasu | The bill, please |
@@ -26,7 +26,7 @@
 | さら / を / ください | sara / o / kudasai | Please give me a plate |
 | この / みそ / は / しょっぱい / です | kono / miso / wa / shoppai / desu | This miso is salty |
 | ジュース / を / のみます | jūsu / o / nomimasu | I drink juice |
-| アイスクリーム / が / すき / です | aisukurīmu / ga / suki / desu | I like ice cream |
+| アイスクリーム / は / あまい / です | aisukurīmu / wa / amai / desu | The ice cream is sweet |
 | わさび / は / からい / です | wasabi / wa / karai / desu | Wasabi is spicy |
 | しょくどう / は / どこ / ですか | shokudō / wa / doko / desu ka | Where is the cafeteria |
 | なっとう / を / たべます | nattō / o / tabemasu | I eat natto |

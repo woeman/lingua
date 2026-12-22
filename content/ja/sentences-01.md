@@ -12,7 +12,7 @@
 | あした / は / やすみ / です | ashita / wa / yasumi / desu | Tomorrow is a holiday |
 | この / へや / は / ひろい / です | kono / heya / wa / hiroi / desu | This room is spacious |
 | バス / に / のります | basu / ni / norimasu | I ride the bus |
-| おちゃ / を / のみます | ocha / o / nomimasu | I drink tea |
+| ぎゅうにゅう / を / のみます | gyūnyū / o / nomimasu | I drink milk |
 | ともだち / に / あいます | tomodachi / ni / aimasu | I meet a friend |
 | えき / で / まちます | eki / de / machimasu | I wait at the station |
 | でんわ / を / かけます | denwa / o / kakemasu | I make a phone call |

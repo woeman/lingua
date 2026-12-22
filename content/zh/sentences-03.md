@@ -32,7 +32,7 @@
 | 楼上 / 有 / 洗手间 | lóushàng / yǒu / xǐshǒujiān | There is a restroom upstairs |
 | 自行车 / 在 / 外面 | zìxíngchē / zài / wàimiàn | The bicycle is outside |
 | 船 / 来 / 了 | chuán / lái / le | The boat is coming |
-| 酒店 / 在 / 附近 | jiǔdiàn / zài / fùjìn | The hotel is nearby |
+| 商店 / 在 / 附近 | shāngdiàn / zài / fùjìn | The shop is nearby |
 | 请 / 停 / 在 / 这里 | qǐng / tíng / zài / zhèlǐ | Please stop here |
 | 后面 / 有 / 人 | hòumian / yǒu / rén | There is someone behind |
 | 前面 / 是 / 银行 | qiánmiàn / shì / yínháng | The bank is in front |

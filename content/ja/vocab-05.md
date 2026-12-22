@@ -48,7 +48,7 @@
 | 速い | はやい | hayai | fast |
 | 新しい | あたらしい | atarashii | new |
 | 古い | ふるい | furui | old |
-| きれい | きれい | kirei | pretty |
+| きれい | きれい | kirei | pretty or clean |
 | 安全 | あんぜん | anzen | safe |
 | 正しい | ただしい | tadashii | correct |
 | 難しい | むずかしい | muzukashii | difficult |

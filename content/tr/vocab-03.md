@@ -32,7 +32,7 @@
 | banka | | | bank |
 | hastane | | | hospital |
 | market | | | supermarket |
-| dükkan | | | shop |
+| dükkân | | | shop |
 | postane | | | post office |
 | eczane | | | pharmacy |
 | park | | | park |

@@ -38,7 +38,7 @@
 | Bu / yolcu / burada / indi |  | This passenger got off here |
 | Bu / yön / doğru / mu |  | Is this direction correct |
 | Park / hemen / solda |  | The park is just on the left |
-| Dükkan / şimdi / kapalı |  | The shop is closed now |
+| Dükkân / şimdi / kapalı |  | The shop is closed now |
 | Bu / cadde / çok / kalabalık |  | This avenue is very crowded |
 | Bu / sokağın / adı / ne |  | What is this street's name |
 | Lütfen / kavşakta / durun |  | Please stop at the intersection |
