@@ -7,15 +7,15 @@
 | Tôi / trả / tiền mặt | | I pay cash |
 | Làm ơn / cho / tôi / biên lai | | Please give me a receipt |
 | Tôi / không / có / tiền lẻ | | I do not have small change |
-| Giá / này / là / bao nhiêu | | How much is this price |
-| Tôi / có / thẻ / này | | I have this card |
+| Cái này / giá / bao nhiêu | | How much is this |
+| Tôi / có / thẻ | | I have a card |
 | Tôi / là / người nước ngoài | | I am a foreigner |
 | Tôi / không / nói / tiếng Việt | | I do not speak Vietnamese |
 | Bạn / nói / tiếng Anh / không | | Do you speak English |
 | Tên / bạn / là / gì | | What is your name |
 | Hôm nay / là / sinh nhật / tôi | | Today is my birthday |
 | Tôi / thích / Việt Nam | | I like Vietnam |
-| Bác sĩ / ở đâu / bây giờ | | Where is the doctor now |
+| Xin lỗi / bác sĩ / ở đâu | | Excuse me, where is the doctor |
 | Cảnh sát / ở / đây | | The police are here |
 | Hôm nay / có / mưa | | It is raining today |
 | Tôi / cần / ô / này | | I need this umbrella |
@@ -26,11 +26,11 @@
 | Làm ơn / đóng / cửa sổ | | Please close the window |
 | Tôi / muốn / ngủ / bây giờ | | I want to sleep now |
 | Tôi / rất / mệt | | I am very tired |
-| Tôi / ổn / bây giờ | | I am all right now |
+| Bây giờ / tôi / ổn | | I am all right now |
 | Tôi / không / hiểu | | I do not understand |
 | Làm ơn / giúp / tôi | | Please help me |
 | Tôi / tìm / chìa khoá | | I am looking for the key |
-| Máy lạnh / ở đâu / bây giờ | | Where is the air conditioner now |
+| Xin lỗi / máy lạnh / ở đâu | | Excuse me, where is the air conditioner |
 | Thang máy / ở / đây | | The elevator is here |
 | Tôi / cần / sạc / điện thoại | | I need to charge the phone |
 | Nhà vệ sinh / rất / sạch | | The restroom is very clean |

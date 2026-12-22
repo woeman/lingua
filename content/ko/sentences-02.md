@@ -2,7 +2,7 @@
 
 | tiles | romanization | english |
 |---|---|---|
-| 이 / 가격은 / 비싸요 | i / gagyeogeun / bissayo | This price is expensive |
+| 이거 / 너무 / 비싸요 | igeo / neomu / bissayo | This is too expensive |
 | 더 / 싼 / 거 / 있어요 | deo / ssan / geo / isseoyo | Is there a cheaper one |
 | 저는 / 현금으로 / 내요 | jeoneun / hyeongeumeuro / naeyo | I pay in cash |
 | 카드로 / 계산해도 / 돼요 | kadeuro / gyesanhaedo / dwaeyo | Can I pay by card |
@@ -23,10 +23,10 @@
 | 방에 / 에어컨이 / 있어요 | bange / eeokeoni / isseoyo | There is an air conditioner in the room |
 | 문이 / 닫혀 / 있어요 | muni / dachyeo / isseoyo | The door is closed |
 | 저는 / 지금 / 피곤해요 | jeoneun / jigeum / pigonhaeyo | I am tired now |
-| 여기가 / 지금 / 아파요 | yeogiga / jigeum / apayo | It hurts here now |
+| 저는 / 여기가 / 아파요 | jeoneun / yeogiga / apayo | It hurts here |
 | 저는 / 지금 / 괜찮아요 | jeoneun / jigeum / gwaenchanayo | I am all right now |
-| 지금 / 병원이 / 필요해요 | jigeum / byeongwoni / piryohaeyo | I need a hospital now |
-| 의사가 / 어디 / 있어요 | uisaga / eodi / isseoyo | Where is the doctor |
+| 지금 / 병원에 / 가야 / 해요 | jigeum / byeongwone / gaya / haeyo | I need to go to the hospital now |
+| 의사가 / 어디에 / 있어요 | uisaga / eodie / isseoyo | Where is the doctor |
 | 저는 / 자고 / 싶어요 | jeoneun / jago / sipeoyo | I want to sleep |
 | 내일 / 다시 / 만나요 | naeil / dasi / mannayo | See you again tomorrow |
 | 저는 / 한국에 / 살아요 | jeoneun / hanguge / sarayo | I live in Korea |
@@ -41,4 +41,4 @@
 | 전화번호를 / 알려 / 주세요 | jeonhwabeonhoreul / allyeo / juseyo | Please tell me the phone number |
 | 제 / 예약이 / 있어요 | je / yeyagi / isseoyo | I have a reservation |
 | 저는 / 매일 / 걸어요 | jeoneun / maeil / georeoyo | I walk every day |
-| 이 / 길은 / 맞아요 | i / gireun / majayo | This road is right |
+| 이 / 길이 / 맞아요 | i / giri / majayo | Is this the right road |

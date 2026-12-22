@@ -3,7 +3,7 @@
 | tiles | romanization | english |
 |---|---|---|
 | Saya / mau / makan / nasi goreng | | I want to eat fried rice |
-| Saya / mau / menu / ini | | I want this menu |
+| Saya / mau / lihat / menu | | I want to see the menu |
 | Makanan / ini / enak / sekali | | This food is very delicious |
 | Saya / lapar / sekarang | | I am hungry now |
 | Saya / mau / minum / teh | | I want to drink tea |
@@ -15,7 +15,7 @@
 | Saya / pesan / sate | | I order satay |
 | Makanan / ini / manis | | This food is sweet |
 | Saya / kenyang / sekarang | | I am full now |
-| Saya / mau / tagihan | | I want the bill |
+| Tolong / tagihan / sekarang | | The bill, please |
 | Restoran / itu / dekat | | That restaurant is near |
 | Saya / mau / sarapan / sekarang | | I want breakfast now |
 | Ada / telur / dan / roti | | There are eggs and bread |
@@ -24,7 +24,7 @@
 | Tolong / tanpa / sambal | | Without chili paste, please |
 | Mi / ini / hangat | | These noodles are warm |
 | Saya / minum / jus | | I drink juice |
-| Tolong / piring / nasi | | A plate of rice, please |
+| Saya / pesan / nasi | | I order rice |
 | Pelayan / ada / di / mana | | Where is the waiter |
 | Saya / mau / bakso | | I want meatball soup |
 | Soto / ini / enak | | This soto is delicious |

@@ -15,7 +15,7 @@
 | Museum / ada / di / mana | | Where is the museum |
 | Apotek / itu / jauh | | That pharmacy is far |
 | Pasar / dekat / hotel | | The market is near the hotel |
-| Saya / perlu / visa / ini | | I need this visa |
+| Saya / perlu / visa | | I need a visa |
 | Kereta / ini / terlambat | | This train is late |
 | Halte / bus / di / mana | | Where is the bus stop |
 | Saya / naik / taksi | | I take a taxi |
@@ -26,16 +26,16 @@
 | Saya / jalan kaki / ke / taman | | I walk to the park |
 | Tolong / masuk / dari / kanan | | Please enter from the right |
 | Tolong / keluar / di / kiri | | Please exit on the left |
-| Harga / ini / mahal | | This price is expensive |
+| Ini / mahal / sekali | | This is very expensive |
 | Ada / kamar / murah | | There is a cheap room |
 | Saya / bayar / tunai | | I pay cash |
-| Saya / mau / bon | | I want the receipt |
+| Tolong / bon / sekarang | | The receipt, please |
 | Nama / Anda / siapa | | What is your name |
 | Saya / orang asing / di / sini | | I am a foreigner here |
 | Saya / tidak / mengerti | | I do not understand |
 | Tolong / bantu / saya | | Please help me |
 | Cuaca / hari ini / cerah | | The weather is clear today |
-| Sekarang / ada / hujan | | It is raining now |
+| Cuaca / hari ini / hujan | | It is raining today |
 | Saya / perlu / payung | | I need an umbrella |
 | Kunci / kamar / di / mana | | Where is the room key |
 | Saya / mau / tidur / sekarang | | I want to sleep now |

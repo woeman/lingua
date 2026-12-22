@@ -29,16 +29,16 @@
 | 저는 / 채소를 / 먹어요 | jeoneun / chaesoreul / meogeoyo | I eat vegetables |
 | 이 / 생선은 / 맛있어요 | i / saengseoneun / masisseoyo | This fish is delicious |
 | 저는 / 아침을 / 먹어요 | jeoneun / achimeul / meogeoyo | I eat breakfast |
-| 이 / 물은 / 좋아요 | i / mureun / joayo | This water is good |
-| 지금 / 이거 / 얼마예요 | jigeum / igeo / eolmayeyo | How much is this now |
+| 이 / 물은 / 시원해요 | i / mureun / siwonhaeyo | This water is cool |
+| 실례지만 / 이거 / 얼마예요 | sillyejiman / igeo / eolmayeyo | Excuse me, how much is this |
 | 화장실이 / 어디에 / 있어요 | hwajangsiri / eodie / isseoyo | Where is the restroom |
 | 지하철 / 역이 / 어디예요 | jihacheol / yeogi / eodiyeyo | Where is the subway station |
 | 여기에서 / 똑바로 / 가세요 | yeogieseo / ttokbaro / gaseyo | Please go straight from here |
 | 여기에서 / 왼쪽으로 / 가세요 | yeogieseo / oenjjogeuro / gaseyo | Please turn left here |
-| 여기 / 병원이 / 가까워요 | yeogi / byeongwoni / gakkawoyo | The hospital is near here |
-| 여기 / 은행이 / 멀어요 | yeogi / eunhaengi / meoreoyo | The bank is far from here |
+| 병원이 / 여기에서 / 가까워요 | byeongwoni / yeogieseo / gakkawoyo | The hospital is near here |
+| 은행이 / 여기에서 / 멀어요 | eunhaengi / yeogieseo / meoreoyo | The bank is far from here |
 | 저는 / 공항에 / 가요 | jeoneun / gonghange / gayo | I go to the airport |
 | 저는 / 여기에서 / 내려요 | jeoneun / yeogieseo / naeryeoyo | I get off here |
 | 저는 / 버스를 / 기다려요 | jeoneun / beoseureul / gidaryeoyo | I wait for the bus |
 | 여기 / 표가 / 있어요 | yeogi / pyoga / isseoyo | There is a ticket here |
-| 지금 / 호텔이 / 어디예요 | jigeum / hoteri / eodiyeyo | Where is the hotel now |
+| 호텔이 / 어디에 / 있어요 | hoteri / eodie / isseoyo | Where is the hotel |
