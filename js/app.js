@@ -590,6 +590,7 @@
         '<div class="banner"><img src="img/banners/' + code + '.jpg" alt=""></div>' + voiceNote + (note ? '<p class="warn">' + esc(note) + '</p>' : '') +
         '<button class="today' + (doneToday ? ' done' : '') + '" data-act="today"><span>' + (doneToday ? 'Done today ✓' : 'Today\'s ' + esc(L.name)) + '</span>' +
         '<small>' + (doneToday ? 'Tap for another round' : 'About 5 minutes · ' + estimate) + '</small></button>' +
+        '<button class="speak" data-act="speak" type="button"><span>Speak</span><small>Talk with a live tutor</small></button>' +
       '</section><section class="skillcol" aria-labelledby="skillhead"><h2 id="skillhead">Practise a skill</h2><div class="skills">' +
         tiles.map(function (x) {
           return '<button class="skill" data-act="go" data-arg="' + x[0] + '"><span class="badge">' + icon(x[0]) + '</span>' +
